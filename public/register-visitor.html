@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Visitor - TSSEZ VMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-building"></i>
+                    <span>TSSEZ VMS</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="sidebar-menu-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a class="sidebar-menu-item active" href="register-visitor.html">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Register Visitor</span>
+                </a>
+                <a class="sidebar-menu-item" href="visitor-list.html">
+                    <i class="fas fa-list"></i>
+                    <span>Visitor List</span>
+                </a>
+                <a class="sidebar-menu-item" href="entry-exit.html">
+                    <i class="fas fa-arrows-alt"></i>
+                    <span>Entry/Exit</span>
+                </a>
+                <a class="sidebar-menu-item" href="reports.html">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="sidebar-user-info">
+                    <div class="user-avatar">U</div>
+                    <div class="user-details">
+                        <p class="user-details-name">Admin User</p>
+                        <p class="user-details-role">Administrator</p>
+                    </div>
+                </div>
+                <button class="sidebar-logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <button class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="top-bar-title">Register Visitor</h2>
+                <div class="top-bar-right">
+                    <div class="user-menu">
+                        <button class="user-menu-toggle">
+                            <i class="fas fa-user-circle"></i>
+                            <i class="fas fa-caret-down"></i>
+                        </button>
+                        <div class="user-menu-dropdown">
+                            <button class="user-menu-item sidebar-logout">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <div class="page-header">
+                    <h1>Register New Visitor</h1>
+                </div>
+
+                <div class="card">
+                    <form id="registerVisitorForm" method="POST" action="php/register.php">
+                        <div class="grid-cols-2" style="gap: 20px;">
+                            <!-- Visitor Name -->
+                            <div class="form-group">
+                                <label for="visitor_name">
+                                    <i class="fas fa-user"></i> Visitor Name
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="visitor_name" 
+                                    name="visitor_name" 
+                                    placeholder="Enter visitor name"
+                                    required
+                                >
+                            </div>
+
+                            <!-- Mobile Number -->
+                            <div class="form-group">
+                                <label for="mobile">
+                                    <i class="fas fa-phone"></i> Mobile Number
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="mobile" 
+                                    name="mobile" 
+                                    placeholder="10-digit mobile number"
+                                    required
+                                >
+                            </div>
+
+                            <!-- Email -->
+                            <div class="form-group">
+                                <label for="email">
+                                    <i class="fas fa-envelope"></i> Email Address
+                                </label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    placeholder="Enter email address"
+                                    required
+                                >
+                            </div>
+
+                            <!-- Company Name -->
+                            <div class="form-group">
+                                <label for="company">
+                                    <i class="fas fa-building"></i> Company Name
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="company" 
+                                    name="company" 
+                                    placeholder="Enter company name"
+                                    required
+                                >
+                            </div>
+
+                            <!-- Purpose of Visit -->
+                            <div class="form-group">
+                                <label for="purpose">
+                                    <i class="fas fa-comment"></i> Purpose of Visit
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="purpose" 
+                                    name="purpose" 
+                                    placeholder="e.g., Meeting, Inspection, Delivery"
+                                    required
+                                >
+                            </div>
+
+                            <!-- Person to Meet -->
+                            <div class="form-group">
+                                <label for="person_to_meet">
+                                    <i class="fas fa-user-tie"></i> Person to Meet
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="person_to_meet" 
+                                    name="person_to_meet" 
+                                    placeholder="Enter the name of person to meet"
+                                    required
+                                >
+                            </div>
+
+                            <!-- Department -->
+                            <div class="form-group">
+                                <label for="department">
+                                    <i class="fas fa-sitemap"></i> Department
+                                </label>
+                                <select id="department" name="department" required>
+                                    <option value="">Select Department</option>
+                                    <option value="HR">HR</option>
+                                    <option value="IT">IT</option>
+                                    <option value="Operations">Operations</option>
+                                    <option value="Finance">Finance</option>
+                                    <option value="Production">Production</option>
+                                    <option value="Maintenance">Maintenance</option>
+                                    <option value="Security">Security</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                            </div>
+
+                            <!-- Visit Date -->
+                            <div class="form-group">
+                                <label for="visit_date">
+                                    <i class="fas fa-calendar"></i> Visit Date
+                                </label>
+                                <input 
+                                    type="date" 
+                                    id="visit_date" 
+                                    name="visit_date"
+                                >
+                            </div>
+
+                            <!-- Check-In Time -->
+                            <div class="form-group">
+                                <label for="check_in">
+                                    <i class="fas fa-clock"></i> Check-In Time
+                                </label>
+                                <input 
+                                    type="time" 
+                                    id="check_in" 
+                                    name="check_in"
+                                >
+                            </div>
+
+                            <!-- ID Proof Type -->
+                            <div class="form-group">
+                                <label for="id_type">
+                                    <i class="fas fa-id-card"></i> ID Proof Type
+                                </label>
+                                <select id="id_type" name="id_type" required>
+                                    <option value="">Select ID Type</option>
+                                    <option value="Passport">Passport</option>
+                                    <option value="Aadhar">Aadhar</option>
+                                    <option value="Pan">Pan Card</option>
+                                    <option value="License">Driving License</option>
+                                    <option value="Voter">Voter ID</option>
+                                    <option value="Employee">Employee ID</option>
+                                </select>
+                            </div>
+
+                            <!-- ID Proof Number -->
+                            <div class="form-group">
+                                <label for="id_number">
+                                    <i class="fas fa-barcode"></i> ID Proof Number
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="id_number" 
+                                    name="id_number" 
+                                    placeholder="Enter ID proof number"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="notes">
+                                <i class="fas fa-sticky-note"></i> Additional Notes
+                            </label>
+                            <textarea 
+                                id="notes" 
+                                name="notes" 
+                                placeholder="Any additional information about the visitor"
+                            ></textarea>
+                        </div>
+
+                        <div class="btn-group" style="margin-top: 20px;">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-check"></i> Register Visitor
+                            </button>
+                            <a href="dashboard.html" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/visitor.js"></script>
+</body>
+</html>

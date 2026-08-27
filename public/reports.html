@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - TSSEZ VMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-building"></i>
+                    <span>TSSEZ VMS</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="sidebar-menu-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a class="sidebar-menu-item" href="register-visitor.html">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Register Visitor</span>
+                </a>
+                <a class="sidebar-menu-item" href="visitor-list.html">
+                    <i class="fas fa-list"></i>
+                    <span>Visitor List</span>
+                </a>
+                <a class="sidebar-menu-item" href="entry-exit.html">
+                    <i class="fas fa-arrows-alt"></i>
+                    <span>Entry/Exit</span>
+                </a>
+                <a class="sidebar-menu-item active" href="reports.html">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="sidebar-user-info">
+                    <div class="user-avatar">U</div>
+                    <div class="user-details">
+                        <p class="user-details-name">Admin User</p>
+                        <p class="user-details-role">Administrator</p>
+                    </div>
+                </div>
+                <button class="sidebar-logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <button class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="top-bar-title">Reports</h2>
+                <div class="top-bar-right">
+                    <div class="user-menu">
+                        <button class="user-menu-toggle">
+                            <i class="fas fa-user-circle"></i>
+                            <i class="fas fa-caret-down"></i>
+                        </button>
+                        <div class="user-menu-dropdown">
+                            <button class="user-menu-item sidebar-logout">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <div class="page-header">
+                    <h1>Visitor Reports</h1>
+                </div>
+
+                <!-- Report Filters -->
+                <div class="card" style="margin-bottom: 30px;">
+                    <div class="card-header">
+                        <h3><i class="fas fa-filter"></i> Report Filters</h3>
+                    </div>
+                    <div style="padding: 20px;">
+                        <div class="grid-cols-4" style="gap: 15px;">
+                            <div class="form-group">
+                                <label for="reportType">Report Type</label>
+                                <select id="reportType">
+                                    <option value="">Select Report Type</option>
+                                    <option value="daily">Daily Report</option>
+                                    <option value="monthly">Monthly Report</option>
+                                    <option value="custom">Custom Date Range</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="startDate">Start Date</label>
+                                <input type="date" id="startDate">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="endDate">End Date</label>
+                                <input type="date" id="endDate">
+                            </div>
+
+                            <div class="form-group" style="display: flex; flex-direction: column; justify-content: flex-end;">
+                                <button class="btn btn-primary" id="generateReportBtn">
+                                    <i class="fas fa-chart-bar"></i> Generate Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Stats -->
+                <div class="stats-grid" style="margin-bottom: 30px;">
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-blue">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-value" id="total-report-visitors">0</div>
+                        <div class="stat-label">Total Visitors</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-success">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-value" id="exited-report">0</div>
+                        <div class="stat-label">Exited</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-warning">
+                            <i class="fas fa-person-hiking"></i>
+                        </div>
+                        <div class="stat-value" id="inside-report">0</div>
+                        <div class="stat-label">Still Inside</div>
+                    </div>
+                </div>
+
+                <!-- Report Table -->
+                <div id="reportContainer">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-table"></i> Report Data</h3>
+                        </div>
+                        <p style="padding: 20px; color: #999; text-align: center;">
+                            <i class="fas fa-info-circle"></i> Select report type and date range, then click "Generate Report" to view results
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/visitor.js"></script>
+    <script>
+        // Reports Page Script
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default dates
+            const today = new Date();
+            const startDate = new Date(today.getFullYear(), today.getMonth(), 1);
+            
+            document.getElementById('endDate').valueAsDate = today;
+            document.getElementById('startDate').valueAsDate = startDate;
+
+            // Generate report button
+            document.getElementById('generateReportBtn').addEventListener('click', function() {
+                const reportType = document.getElementById('reportType').value;
+                const startDate = document.getElementById('startDate').value;
+                const endDate = document.getElementById('endDate').value;
+
+                if (!reportType) {
+                    alert('Please select a report type');
+                    return;
+                }
+
+                if (!startDate || !endDate) {
+                    alert('Please select date range');
+                    return;
+                }
+
+                VisitorModule.generateReport();
+            });
+        });
+    </script>
+</body>
+</html>

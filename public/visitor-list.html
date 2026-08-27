@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visitor List - TSSEZ VMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-building"></i>
+                    <span>TSSEZ VMS</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="sidebar-menu-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a class="sidebar-menu-item" href="register-visitor.html">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Register Visitor</span>
+                </a>
+                <a class="sidebar-menu-item active" href="visitor-list.html">
+                    <i class="fas fa-list"></i>
+                    <span>Visitor List</span>
+                </a>
+                <a class="sidebar-menu-item" href="entry-exit.html">
+                    <i class="fas fa-arrows-alt"></i>
+                    <span>Entry/Exit</span>
+                </a>
+                <a class="sidebar-menu-item" href="reports.html">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="sidebar-user-info">
+                    <div class="user-avatar">U</div>
+                    <div class="user-details">
+                        <p class="user-details-name">Admin User</p>
+                        <p class="user-details-role">Administrator</p>
+                    </div>
+                </div>
+                <button class="sidebar-logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <button class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="top-bar-title">Visitor List</h2>
+                <div class="top-bar-right">
+                    <div class="top-bar-search">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="Search by name, mobile, ID..."
+                        >
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="user-menu">
+                        <button class="user-menu-toggle">
+                            <i class="fas fa-user-circle"></i>
+                            <i class="fas fa-caret-down"></i>
+                        </button>
+                        <div class="user-menu-dropdown">
+                            <button class="user-menu-item sidebar-logout">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <div class="page-header">
+                    <h1>Visitor Records</h1>
+                    <div class="page-header-actions">
+                        <input 
+                            type="date" 
+                            id="dateFilter" 
+                            class="form-group"
+                            style="margin: 0; width: 150px;"
+                        >
+                        <a href="register-visitor.html" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> Add New Visitor
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Visitor Table -->
+                <div class="recent-activity">
+                    <div class="recent-activity-header">
+                        <i class="fas fa-users"></i> Registered Visitors
+                    </div>
+                    <div class="table-container">
+                        <table class="visitors-table">
+                            <thead>
+                                <tr>
+                                    <th>Visitor ID</th>
+                                    <th>Name</th>
+                                    <th>Mobile</th>
+                                    <th>Company</th>
+                                    <th>Check-In</th>
+                                    <th>Check-Out</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="8" class="text-center">Loading visitors...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <!-- Will be populated dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/visitor.js"></script>
+    <script>
+        // Initialize visitor list
+        document.addEventListener('DOMContentLoaded', function() {
+            VisitorModule.loadVisitors();
+        });
+    </script>
+</body>
+</html>
