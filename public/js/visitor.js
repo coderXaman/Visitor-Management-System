@@ -91,7 +91,29 @@ const VisitorModule = {
             localStorage.setItem(TSSEZ_STORAGE_KEY, JSON.stringify(INITIAL_SEED_VISITORS));
             return INITIAL_SEED_VISITORS;
         }
-        return JSON.parse(stored);
+        try {
+            const records = JSON.parse(stored);
+            let modified = false;
+            const todayStr = getTodayDateString();
+            records.forEach(r => {
+                if (!r.visit_date || r.visit_date === '2026-07-20' || r.visit_date === '20-07-2026') {
+                    r.visit_date = todayStr;
+                    if (r.check_in && (r.check_in.includes('2026-07-20') || r.check_in.includes('20-07-2026'))) {
+                        r.check_in = r.check_in.replace(/2026-07-20|20-07-2026/, todayStr);
+                    }
+                    if (r.check_out && (r.check_out.includes('2026-07-20') || r.check_out.includes('20-07-2026'))) {
+                        r.check_out = r.check_out.replace(/2026-07-20|20-07-2026/, todayStr);
+                    }
+                    modified = true;
+                }
+            });
+            if (modified) {
+                localStorage.setItem(TSSEZ_STORAGE_KEY, JSON.stringify(records));
+            }
+            return records;
+        } catch (e) {
+            return INITIAL_SEED_VISITORS;
+        }
     },
 
     saveRecords: function(records) {
@@ -132,12 +154,11 @@ const VisitorModule = {
     },
 
     updateHeaderDate: function() {
-        const dateElem = document.getElementById('header-date-pill');
-        if (dateElem) {
-            const today = new Date();
-            const options = { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' };
-            dateElem.textContent = today.toLocaleDateString('en-US', options);
-        }
+        const dateElems = document.querySelectorAll('#header-date-pill, #currentDate');
+        const today = new Date();
+        const options = { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' };
+        const formattedDate = today.toLocaleDateString('en-US', options);
+        dateElems.forEach(el => el.textContent = formattedDate);
     },
 
     setupForm: function() {
@@ -146,14 +167,18 @@ const VisitorModule = {
             autoIdInput.value = this.getNextVisitorId();
         }
 
+        const todayStr = getTodayDateString();
         const visitDateInput = document.getElementById('visit_date');
         if (visitDateInput && !visitDateInput.value) {
-            visitDateInput.value = '2026-07-20';
+            visitDateInput.value = todayStr;
         }
 
         const checkInInput = document.getElementById('check_in');
         if (checkInInput && !checkInInput.value) {
-            checkInInput.value = '13:48';
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            checkInInput.value = `${h}:${m}`;
         }
 
         const regForm = document.getElementById('registerVisitorForm');
@@ -167,6 +192,21 @@ const VisitorModule = {
 
     handleRegistration: function(form) {
         const formData = new FormData(form);
+        const todayDateStr = getTodayDateString();
+        const visitDateVal = formData.get('visit_date') || todayDateStr;
+        
+        let checkInTimeVal = formData.get('check_in');
+        if (!checkInTimeVal) {
+            const now = new Date();
+            checkInTimeVal = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        } else if (checkInTimeVal.includes(':') && !checkInTimeVal.includes('M')) {
+            const [h, m] = checkInTimeVal.split(':');
+            let hoursInt = parseInt(h, 10);
+            const ampm = hoursInt >= 12 ? 'PM' : 'AM';
+            hoursInt = hoursInt % 12 || 12;
+            checkInTimeVal = `${String(hoursInt).padStart(2, '0')}:${m} ${ampm}`;
+        }
+
         const newRecord = {
             id: Date.now(),
             visitor_id: document.getElementById('visitor_id_auto').value || this.getNextVisitorId(),
@@ -179,8 +219,8 @@ const VisitorModule = {
             department: formData.get('department'),
             id_type: formData.get('id_type'),
             id_number: formData.get('id_number'),
-            visit_date: formData.get('visit_date') || '2026-07-20',
-            check_in: (formData.get('visit_date') || '2026-07-20') + ' ' + (formData.get('check_in') || '01:48 PM'),
+            visit_date: visitDateVal,
+            check_in: `${visitDateVal} ${checkInTimeVal}`,
             check_out: 'N/A',
             status: 'Inside'
         };
