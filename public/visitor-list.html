@@ -3,151 +3,214 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visitor List - TSSEZ VMS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Visitor Registry - TSSEZ VMS</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
     <div class="dashboard-container">
-        <!-- Sidebar -->
+        <!-- Sidebar Navigation -->
         <aside class="sidebar">
-            <div class="sidebar-header">
-                <div class="sidebar-logo">
-                    <i class="fas fa-building"></i>
-                    <span>TSSEZ VMS</span>
+            <div class="sidebar-brand-header">
+                <div class="brand-icon-box">
+                    <i class="fas fa-industry"></i>
+                </div>
+                <div class="brand-text-details">
+                    <span class="brand-title">TSSEZ</span>
+                    <span class="brand-subtitle">SECURITY PORTAL</span>
                 </div>
             </div>
 
-            <nav class="sidebar-menu">
-                <a href="dashboard.html" class="sidebar-menu-item">
-                    <i class="fas fa-home"></i>
+            <nav class="sidebar-nav-menu">
+                <a href="dashboard.html" class="sidebar-item">
+                    <i class="fas fa-chart-line"></i>
                     <span>Dashboard</span>
                 </a>
-                <a class="sidebar-menu-item" href="register-visitor.html">
+                <a href="register-visitor.html" class="sidebar-item">
                     <i class="fas fa-user-plus"></i>
                     <span>Register Visitor</span>
                 </a>
-                <a class="sidebar-menu-item active" href="visitor-list.html">
-                    <i class="fas fa-list"></i>
+                <a href="visitor-list.html" class="sidebar-item active">
+                    <i class="fas fa-address-book"></i>
                     <span>Visitor List</span>
                 </a>
-                <a class="sidebar-menu-item" href="entry-exit.html">
-                    <i class="fas fa-arrows-alt"></i>
-                    <span>Entry/Exit</span>
-                </a>
-                <a class="sidebar-menu-item" href="reports.html">
+                <a href="reports.html" class="sidebar-item">
                     <i class="fas fa-file-alt"></i>
                     <span>Reports</span>
                 </a>
             </nav>
 
-            <div class="sidebar-user">
-                <div class="sidebar-user-info">
-                    <div class="user-avatar">U</div>
-                    <div class="user-details">
-                        <p class="user-details-name">Admin User</p>
-                        <p class="user-details-role">Administrator</p>
-                    </div>
-                </div>
-                <button class="sidebar-logout">
-                    <i class="fas fa-sign-out-alt"></i> Logout
+            <div class="sidebar-footer">
+                <button class="btn-sidebar-logout sidebar-logout-action">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>System Logout</span>
                 </button>
             </div>
         </aside>
 
         <!-- Main Content -->
-        <div class="main-content">
+        <main class="main-wrapper">
             <!-- Top Bar -->
-            <header class="top-bar">
-                <button class="mobile-menu-toggle">
-                    <i class="fas fa-bars"></i>
-                </button>
-                <h2 class="top-bar-title">Visitor List</h2>
-                <div class="top-bar-right">
-                    <div class="top-bar-search">
-                        <input 
-                            type="text" 
-                            id="searchInput" 
-                            placeholder="Search by name, mobile, ID..."
-                        >
-                        <i class="fas fa-search"></i>
+            <header class="top-nav-bar">
+                <div class="nav-title-text">
+                    Tata Steel Special Economic Zone
+                </div>
+
+                <div class="nav-right-meta">
+                    <div class="date-pill-display">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span id="header-date-pill">Monday, July 20, 2026</span>
                     </div>
-                    <div class="user-menu">
-                        <button class="user-menu-toggle">
-                            <i class="fas fa-user-circle"></i>
-                            <i class="fas fa-caret-down"></i>
-                        </button>
-                        <div class="user-menu-dropdown">
-                            <button class="user-menu-item sidebar-logout">
-                                <i class="fas fa-sign-out-alt"></i> Logout
-                            </button>
+
+                    <div class="user-profile-badge">
+                        <div class="avatar-circle">T</div>
+                        <div class="user-text-meta">
+                            <span class="user-name">Tata Admin</span>
+                            <span class="user-role-subtitle">ADMINISTRATOR</span>
                         </div>
                     </div>
                 </div>
             </header>
 
             <!-- Page Content -->
-            <div class="page-content">
-                <div class="page-header">
-                    <h1>Visitor Records</h1>
-                    <div class="page-header-actions">
-                        <input 
-                            type="date" 
-                            id="dateFilter" 
-                            class="form-group"
-                            style="margin: 0; width: 150px;"
-                        >
-                        <a href="register-visitor.html" class="btn btn-primary">
-                            <i class="fas fa-user-plus"></i> Add New Visitor
-                        </a>
+            <div class="content-area-padding">
+                <div class="page-title-banner" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                    <div>
+                        <h1>Visitor Registry</h1>
+                        <p>Query the entire database, manage check-in status, edit details, or view records.</p>
+                    </div>
+                    <div id="role-notice-badge"></div>
+                </div>
+
+                <!-- Search Filters Box -->
+                <div class="search-filter-card">
+                    <div class="card-title-header" style="margin-bottom: 16px;">
+                        <i class="fas fa-search"></i> Search Filters
+                    </div>
+
+                    <div class="search-grid-layout">
+                        <div>
+                            <label class="form-label">VISITOR NAME</label>
+                            <input type="text" id="filter_name" class="form-input" placeholder="Search name...">
+                        </div>
+                        <div>
+                            <label class="form-label">MOBILE NUMBER</label>
+                            <input type="text" id="filter_mobile" class="form-input" placeholder="Search mobile...">
+                        </div>
+                        <div>
+                            <label class="form-label">VISITOR ID</label>
+                            <input type="text" id="filter_id" class="form-input" placeholder="e.g. TSSEZ-0001">
+                        </div>
+                        <div>
+                            <label class="form-label">VISIT DATE</label>
+                            <input type="date" id="filter_date" class="form-input">
+                        </div>
+                        <div class="filter-action-btns">
+                            <button class="btn btn-secondary" onclick="VisitorModule.resetFilters()">
+                                <i class="fas fa-filter"></i> Reset
+                            </button>
+                            <button class="btn btn-navy" style="background-color: #004b93;" onclick="VisitorModule.filterVisitors()">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Visitor Table -->
-                <div class="recent-activity">
-                    <div class="recent-activity-header">
-                        <i class="fas fa-users"></i> Registered Visitors
+                <!-- Visitor Records Log Card -->
+                <div class="card-box" style="padding: 0; overflow: hidden;">
+                    <div style="padding: 20px 24px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; gap: 10px; font-weight: 700; color: #00254d; font-size: 15px;">
+                        <i class="fas fa-address-book" style="color: #0066cc;"></i> Visitor Records Log
                     </div>
-                    <div class="table-container">
-                        <table class="visitors-table">
+
+                    <div class="table-responsive">
+                        <table class="custom-table">
                             <thead>
                                 <tr>
-                                    <th>Visitor ID</th>
-                                    <th>Name</th>
-                                    <th>Mobile</th>
-                                    <th>Company</th>
-                                    <th>Check-In</th>
-                                    <th>Check-Out</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
+                                    <th>ID</th>
+                                    <th>VISITOR DETAILS</th>
+                                    <th>COMPANY</th>
+                                    <th>PURPOSE</th>
+                                    <th>PERSON TO MEET</th>
+                                    <th>ID PROOF</th>
+                                    <th>CHECK-IN / OUT</th>
+                                    <th>STATUS</th>
+                                    <th>ACTIONS</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr>
-                                    <td colspan="8" class="text-center">Loading visitors...</td>
-                                </tr>
+                            <tbody id="visitor-log-tbody">
+                                <!-- Populated dynamically by JavaScript -->
                             </tbody>
                         </table>
                     </div>
                 </div>
+            </div>
+        </main>
+    </div>
 
-                <!-- Pagination -->
-                <div class="pagination">
-                    <!-- Will be populated dynamically -->
+    <!-- Visitor Gate Pass Modal (Matches Screenshot 4) -->
+    <div class="modal-overlay" id="gatePassModal">
+        <div class="pass-card-container">
+            <div class="pass-header-banner">
+                <h2>TATA STEEL</h2>
+                <p>SPECIAL ECONOMIC ZONE (TSSEZ)</p>
+                <h3>VISITOR GATE PASS</h3>
+            </div>
+
+            <div class="pass-body">
+                <div class="pass-id-pill" id="pass_id_display">
+                    PASS ID: TSSEZ-0007
                 </div>
+
+                <div class="pass-info-grid">
+                    <span class="pass-label">VISITOR NAME:</span>
+                    <span class="pass-value" id="pass_name_display">Rahul</span>
+
+                    <span class="pass-label">MOBILE / EMAIL:</span>
+                    <span class="pass-value" id="pass_contact_display">1785214145 | rahul123@gmail.com</span>
+
+                    <span class="pass-label">REPRESENTING:</span>
+                    <span class="pass-value" id="pass_company_display">Tata steel special economic zone</span>
+
+                    <span class="pass-label">PURPOSE:</span>
+                    <span class="pass-value" id="pass_purpose_display">Official Meeting</span>
+
+                    <span class="pass-label">MEETING WITH:</span>
+                    <span class="pass-value" id="pass_host_display">Ajay (Human Resources (HR))</span>
+
+                    <span class="pass-label">ID PROOF:</span>
+                    <span class="pass-value" id="pass_idproof_display">Company ID - 456321</span>
+
+                    <span class="pass-label">CHECK-IN TIME:</span>
+                    <span class="pass-value" id="pass_checkin_display">2026-07-20 14:00:00</span>
+                </div>
+
+                <div class="pass-instructions">
+                    Instructions: Carry this pass visibly at all times inside TSSEZ premises. Please return this pass to the security gate upon checkout.
+                </div>
+
+                <div class="pass-signatures">
+                    <div class="sig-box">
+                        <div class="sig-line"></div>
+                        <span class="sig-title">Visitor Signature</span>
+                    </div>
+                    <div class="sig-box">
+                        <div class="sig-line"></div>
+                        <span class="sig-title">Security Officer Signature</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pass-action-bar">
+                <button class="btn btn-secondary" id="closePassModalBtn">Close</button>
+                <button class="btn btn-primary" onclick="window.print()">
+                    <i class="fas fa-print"></i> Print Pass
+                </button>
             </div>
         </div>
     </div>
 
-    <script src="js/dashboard.js"></script>
     <script src="js/visitor.js"></script>
-    <script>
-        // Initialize visitor list
-        document.addEventListener('DOMContentLoaded', function() {
-            VisitorModule.loadVisitors();
-        });
-    </script>
+    <script src="js/dashboard.js"></script>
 </body>
 </html>

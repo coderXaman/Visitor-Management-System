@@ -3,269 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TSSEZ Visitor Management System - Login</title>
+    <title>TSSEZ - Visitor Management Login</title>
+    <!-- Google Fonts: Poppins -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Branding Style -->
     <link rel="stylesheet" href="css/style.css">
-    <style>
-        :root {
-            --primary-blue: #003d7a;
-            --light-blue: #1e5a96;
-            --accent-blue: #2e7cb8;
-            --white: #ffffff;
-            --light-gray: #f5f7fa;
-            --dark-gray: #333333;
-            --border-gray: #e0e0e0;
-            --success: #10b981;
-            --error: #ef4444;
-            --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--light-blue) 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .login-container {
-            background: var(--white);
-            border-radius: 12px;
-            box-shadow: var(--shadow-lg);
-            width: 100%;
-            max-width: 420px;
-            padding: 40px;
-            animation: slideUp 0.5s ease;
-        }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .login-header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .logo {
-            width: 60px;
-            height: 60px;
-            background: var(--primary-blue);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 15px;
-            color: var(--white);
-            font-size: 28px;
-        }
-
-        .login-header h1 {
-            color: var(--primary-blue);
-            font-size: 24px;
-            margin-bottom: 5px;
-        }
-
-        .login-header p {
-            color: var(--dark-gray);
-            font-size: 14px;
-            opacity: 0.7;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            color: var(--dark-gray);
-            font-weight: 500;
-            margin-bottom: 8px;
-            font-size: 14px;
-        }
-
-        input[type="text"],
-        input[type="password"] {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid var(--border-gray);
-            border-radius: 8px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 14px;
-            transition: all 0.3s ease;
-            background: var(--light-gray);
-        }
-
-        input[type="text"]:focus,
-        input[type="password"]:focus {
-            outline: none;
-            border-color: var(--accent-blue);
-            background: var(--white);
-            box-shadow: 0 0 0 3px rgba(46, 124, 184, 0.1);
-        }
-
-        .form-group input::placeholder {
-            color: #999;
-        }
-
-        .login-btn {
-            width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--light-blue) 100%);
-            color: var(--white);
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 10px;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .login-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .login-btn:active {
-            transform: translateY(0);
-        }
-
-        .error-message {
-            background: #fee;
-            color: var(--error);
-            padding: 12px 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            font-size: 14px;
-            border-left: 4px solid var(--error);
-            display: none;
-        }
-
-        .error-message.show {
-            display: block;
-        }
-
-        .success-message {
-            background: #efe;
-            color: var(--success);
-            padding: 12px 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            font-size: 14px;
-            border-left: 4px solid var(--success);
-            display: none;
-        }
-
-        .success-message.show {
-            display: block;
-        }
-
-        .demo-info {
-            background: var(--light-gray);
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 20px;
-            font-size: 13px;
-            color: var(--dark-gray);
-            border: 1px solid var(--border-gray);
-        }
-
-        .demo-info h3 {
-            font-size: 12px;
-            color: var(--primary-blue);
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-
-        .demo-info p {
-            margin: 4px 0;
-        }
-
-        @media (max-width: 600px) {
-            .login-container {
-                padding: 30px 20px;
-            }
-
-            .login-header h1 {
-                font-size: 20px;
-            }
-
-            .login-btn {
-                font-size: 14px;
-            }
-        }
-    </style>
 </head>
 <body>
-    <div class="login-container">
-        <div class="login-header">
-            <div class="logo">
-                <i class="fas fa-building"></i>
-            </div>
-            <h1>TSSEZ VMS</h1>
-            <p>Visitor Management System</p>
+
+    <div class="login-wrapper">
+        <!-- Animated Background Decor -->
+        <div class="login-bg-decorations">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
         </div>
 
-        <div id="errorMessage" class="error-message"></div>
-        <div id="successMessage" class="success-message"></div>
-
-        <form id="loginForm" method="POST" action="php/login.php">
-            <div class="form-group">
-                <label for="username">
-                    <i class="fas fa-user"></i> Username
-                </label>
-                <input 
-                    type="text" 
-                    id="username" 
-                    name="username" 
-                    placeholder="Enter your username" 
-                    required
-                >
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo-container">
+                    <i class="fa-solid fa-industry"></i>
+                </div>
+                <h2>TSSEZ</h2>
+                <p>Visitor Management System</p>
             </div>
 
-            <div class="form-group">
-                <label for="password">
-                    <i class="fas fa-lock"></i> Password
-                </label>
-                <input 
-                    type="password" 
-                    id="password" 
-                    name="password" 
-                    placeholder="Enter your password" 
-                    required
-                >
+            <!-- Login Message Toast -->
+            <div id="loginMessage" class="login-message" style="display: none;">
+                <i class="fa-solid fa-circle-info"></i>
+                <span id="loginMessageText"></span>
             </div>
 
-            <button type="submit" class="login-btn">
-                <i class="fas fa-sign-in-alt"></i> Login
-            </button>
-        </form>
+            <form id="loginForm" novalidate>
+                <div class="login-form-group">
+                    <label for="username">USERNAME</label>
+                    <div class="login-input-wrapper">
+                        <input type="text" id="username" name="username" class="login-input form-input" placeholder="Enter username" required>
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                </div>
 
-        <div class="demo-info">
-            <h3>Demo Credentials</h3>
-            <p><strong>Admin:</strong> admin / admin123</p>
-            <p><strong>Guard:</strong> guard1 / guard123</p>
+                <div class="login-form-group">
+                    <label for="password">PASSWORD</label>
+                    <div class="login-input-wrapper">
+                        <input type="password" id="password" name="password" class="login-input form-input" placeholder="Enter password" required>
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-submit-btn login-btn-full">
+                    <span>Secure Sign In</span>
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+            </form>
+
+            <div class="login-footer" style="margin-top: 20px; text-align: center; font-size: 11px; color: #94a3b8;">
+                &copy; 2026 Tata Steel SEZ. All rights reserved.
+            </div>
         </div>
     </div>
 
-    <script src="js/login.js"></script>
+    <!-- JavaScript Controller -->
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim().toLowerCase();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
+
+            let userSession = {
+                name: 'Tata Admin',
+                role: 'ADMINISTRATOR',
+                avatar: 'T',
+                username: 'admin'
+            };
+
+            if (username.includes('guard')) {
+                userSession = {
+                    name: 'Gate Security Guard',
+                    role: 'SECURITY OFFICER',
+                    avatar: 'G',
+                    username: 'guard1'
+                };
+            }
+
+            localStorage.setItem('tssez_current_user', JSON.stringify(userSession));
+
+            const msgDiv = document.getElementById('loginMessage');
+            const msgText = document.getElementById('loginMessageText');
+            if (msgDiv && msgText) {
+                msgText.textContent = `Welcome ${userSession.name}! Logging into Security Portal...`;
+                msgDiv.style.display = 'flex';
+            }
+
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 500);
+        });
+    </script>
 </body>
 </html>

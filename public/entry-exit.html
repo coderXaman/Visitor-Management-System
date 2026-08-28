@@ -4,285 +4,153 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Entry/Exit Management - TSSEZ VMS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
     <div class="dashboard-container">
-        <!-- Sidebar -->
+        <!-- Sidebar Navigation -->
         <aside class="sidebar">
-            <div class="sidebar-header">
-                <div class="sidebar-logo">
-                    <i class="fas fa-building"></i>
-                    <span>TSSEZ VMS</span>
+            <div class="sidebar-brand-header">
+                <div class="brand-icon-box">
+                    <i class="fas fa-industry"></i>
+                </div>
+                <div class="brand-text-details">
+                    <span class="brand-title">TSSEZ</span>
+                    <span class="brand-subtitle">SECURITY PORTAL</span>
                 </div>
             </div>
 
-            <nav class="sidebar-menu">
-                <a href="dashboard.html" class="sidebar-menu-item">
-                    <i class="fas fa-home"></i>
+            <nav class="sidebar-nav-menu">
+                <a href="dashboard.html" class="sidebar-item">
+                    <i class="fas fa-chart-line"></i>
                     <span>Dashboard</span>
                 </a>
-                <a class="sidebar-menu-item" href="register-visitor.html">
+                <a href="register-visitor.html" class="sidebar-item">
                     <i class="fas fa-user-plus"></i>
                     <span>Register Visitor</span>
                 </a>
-                <a class="sidebar-menu-item" href="visitor-list.html">
-                    <i class="fas fa-list"></i>
+                <a href="visitor-list.html" class="sidebar-item">
+                    <i class="fas fa-address-book"></i>
                     <span>Visitor List</span>
                 </a>
-                <a class="sidebar-menu-item active" href="entry-exit.html">
-                    <i class="fas fa-arrows-alt"></i>
-                    <span>Entry/Exit</span>
-                </a>
-                <a class="sidebar-menu-item" href="reports.html">
+                <a href="reports.html" class="sidebar-item">
                     <i class="fas fa-file-alt"></i>
                     <span>Reports</span>
                 </a>
             </nav>
 
-            <div class="sidebar-user">
-                <div class="sidebar-user-info">
-                    <div class="user-avatar">U</div>
-                    <div class="user-details">
-                        <p class="user-details-name">Admin User</p>
-                        <p class="user-details-role">Administrator</p>
-                    </div>
-                </div>
-                <button class="sidebar-logout">
-                    <i class="fas fa-sign-out-alt"></i> Logout
+            <div class="sidebar-footer">
+                <button class="btn-sidebar-logout sidebar-logout-action">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>System Logout</span>
                 </button>
             </div>
         </aside>
 
-        <!-- Main Content -->
-        <div class="main-content">
+        <!-- Main Workspace -->
+        <main class="main-wrapper">
             <!-- Top Bar -->
-            <header class="top-bar">
-                <button class="mobile-menu-toggle">
-                    <i class="fas fa-bars"></i>
-                </button>
-                <h2 class="top-bar-title">Entry/Exit Management</h2>
-                <div class="top-bar-right">
-                    <div class="top-bar-search">
-                        <input 
-                            type="text" 
-                            id="searchInput" 
-                            placeholder="Search by visitor ID or name..."
-                        >
-                        <i class="fas fa-search"></i>
+            <header class="top-nav-bar">
+                <div class="nav-title-text">
+                    Tata Steel Special Economic Zone
+                </div>
+
+                <div class="nav-right-meta">
+                    <div class="date-pill-display">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span id="header-date-pill">Monday, July 20, 2026</span>
                     </div>
-                    <div class="user-menu">
-                        <button class="user-menu-toggle">
-                            <i class="fas fa-user-circle"></i>
-                            <i class="fas fa-caret-down"></i>
-                        </button>
-                        <div class="user-menu-dropdown">
-                            <button class="user-menu-item sidebar-logout">
-                                <i class="fas fa-sign-out-alt"></i> Logout
-                            </button>
+
+                    <div class="user-profile-badge">
+                        <div class="avatar-circle">T</div>
+                        <div class="user-text-meta">
+                            <span class="user-name">Tata Admin</span>
+                            <span class="user-role-subtitle">ADMINISTRATOR</span>
                         </div>
                     </div>
                 </div>
             </header>
 
             <!-- Page Content -->
-            <div class="page-content">
-                <div class="page-header">
-                    <h1>Manage Visitor Entry and Exit</h1>
+            <div class="content-area-padding">
+                <div class="page-title-banner">
+                    <h1>Entry & Exit Clearance</h1>
+                    <p>Track live active visitors inside TSSEZ premises and execute gate checkout clearance.</p>
                 </div>
 
-                <!-- Stats Cards -->
-                <div class="stats-grid" style="margin-bottom: 30px;">
-                    <div class="stat-card">
-                        <div class="stat-icon stat-icon-warning">
-                            <i class="fas fa-person-hiking"></i>
-                        </div>
-                        <div class="stat-value" id="inside-visitors">0</div>
-                        <div class="stat-label">Inside Now</div>
+                <div class="card-box" style="padding: 0; overflow: hidden;">
+                    <div style="padding: 20px 24px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; gap: 10px; font-weight: 700; color: #00254d; font-size: 15px;">
+                        <i class="fas fa-door-closed" style="color: #16a34a;"></i> Active Visitors Currently Inside
                     </div>
 
-                    <div class="stat-card">
-                        <div class="stat-icon stat-icon-success">
-                            <i class="fas fa-door-open"></i>
-                        </div>
-                        <div class="stat-value" id="exited-today">0</div>
-                        <div class="stat-label">Exited Today</div>
-                    </div>
-                </div>
-
-                <!-- Visitors Currently Inside -->
-                <div class="card" style="margin-bottom: 30px;">
-                    <div class="card-header">
-                        <h3><i class="fas fa-person-hiking"></i> Visitors Currently Inside</h3>
-                    </div>
-                    <div class="table-container">
-                        <table id="insideTable">
+                    <div class="table-responsive">
+                        <table class="custom-table">
                             <thead>
                                 <tr>
-                                    <th>Visitor ID</th>
-                                    <th>Name</th>
-                                    <th>Mobile</th>
-                                    <th>Company</th>
-                                    <th>Check-In Time</th>
-                                    <th>Duration</th>
-                                    <th>Action</th>
+                                    <th>VISITOR ID</th>
+                                    <th>NAME</th>
+                                    <th>MOBILE</th>
+                                    <th>COMPANY</th>
+                                    <th>CHECK-IN TIME</th>
+                                    <th>STATUS</th>
+                                    <th>ACTION</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr>
-                                    <td colspan="7" class="text-center">Loading...</td>
-                                </tr>
+                            <tbody id="inside-visitors-tbody">
+                                <!-- Populated dynamically -->
                             </tbody>
                         </table>
                     </div>
                 </div>
-
-                <!-- Quick Check-In -->
-                <div class="card">
-                    <div class="card-header">
-                        <h3><i class="fas fa-arrow-right"></i> Quick Check-In</h3>
-                    </div>
-                    <div style="padding: 20px;">
-                        <div class="form-group">
-                            <label for="checkinVisitorID">
-                                Visitor ID or Name
-                            </label>
-                            <input 
-                                type="text" 
-                                id="checkinVisitorID" 
-                                placeholder="Enter visitor ID or name"
-                                autocomplete="off"
-                            >
-                            <div id="searchSuggestions" style="position: absolute; background: white; border: 1px solid #ccc; max-height: 200px; overflow-y: auto; width: 100%; display: none;"></div>
-                        </div>
-                        <button class="btn btn-success" id="quickCheckinBtn">
-                            <i class="fas fa-check-circle"></i> Record Check-In
-                        </button>
-                    </div>
-                </div>
             </div>
-        </div>
+        </main>
     </div>
 
-    <script src="js/dashboard.js"></script>
     <script src="js/visitor.js"></script>
+    <script src="js/dashboard.js"></script>
     <script>
-        // Entry/Exit Management Script
         document.addEventListener('DOMContentLoaded', function() {
-            loadInsideVisitors();
-            updateStats();
+            const records = VisitorModule.getStorageRecords();
+            const inside = records.filter(r => r.status === 'Inside');
+            const tbody = document.getElementById('inside-visitors-tbody');
 
-            // Quick check-in functionality
-            document.getElementById('quickCheckinBtn').addEventListener('click', function() {
-                const visitorID = document.getElementById('checkinVisitorID').value.trim();
-                if (!visitorID) {
-                    alert('Please enter a visitor ID or name');
-                    return;
-                }
+            if (inside.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center" style="padding: 24px; color: #94a3b8;">No visitors currently inside TSSEZ premises</td></tr>';
+                return;
+            }
 
-                // Trigger check-in
-                fetch('php/checkin.php', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded'
-                    },
-                    body: `visitor_id=${encodeURIComponent(visitorID)}`
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        alert('Check-in recorded successfully!');
-                        document.getElementById('checkinVisitorID').value = '';
-                        loadInsideVisitors();
-                        updateStats();
-                    } else {
-                        alert('Error: ' + (data.message || 'Unknown error'));
-                    }
-                })
-                .catch(err => alert('Error: ' + err.message));
+            inside.forEach(r => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="visitor-id-text">${r.visitor_id}</td>
+                    <td style="font-weight: 700; color: #00254d;">${r.visitor_name}</td>
+                    <td>${r.mobile}</td>
+                    <td>${r.company}</td>
+                    <td>${r.check_in}</td>
+                    <td><span class="badge-status badge-inside">INSIDE</span></td>
+                    <td>
+                        <button class="btn btn-danger" style="padding: 6px 12px; font-size: 11px;" onclick="checkoutVisitor('${r.visitor_id}')">
+                            <i class="fas fa-sign-out-alt"></i> Checkout Gate Pass
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
             });
         });
 
-        function loadInsideVisitors() {
-            fetch('php/fetch.php')
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        const tbody = document.querySelector('#insideTable tbody');
-                        tbody.innerHTML = '';
-
-                        const insideVisitors = data.visitors.filter(v => v.status === 'Inside');
-
-                        if (insideVisitors.length === 0) {
-                            tbody.innerHTML = '<tr><td colspan="7" class="text-center">No visitors inside</td></tr>';
-                            return;
-                        }
-
-                        insideVisitors.forEach(visitor => {
-                            const checkInTime = new Date(visitor.check_in);
-                            const now = new Date();
-                            const duration = Math.floor((now - checkInTime) / 1000 / 60);
-                            const hours = Math.floor(duration / 60);
-                            const mins = duration % 60;
-                            const durationText = hours > 0 ? `${hours}h ${mins}m` : `${mins}m`;
-
-                            const row = document.createElement('tr');
-                            row.innerHTML = `
-                                <td>${visitor.visitor_id}</td>
-                                <td>${visitor.visitor_name}</td>
-                                <td>${visitor.mobile}</td>
-                                <td>${visitor.company}</td>
-                                <td>${checkInTime.toLocaleTimeString()}</td>
-                                <td>${durationText}</td>
-                                <td>
-                                    <button class="btn btn-danger btn-small" onclick="recordCheckOut('${visitor.visitor_id}')">
-                                        <i class="fas fa-sign-out-alt"></i> Check-Out
-                                    </button>
-                                </td>
-                            `;
-                            tbody.appendChild(row);
-                        });
-                    }
-                })
-                .catch(err => console.error('Error loading inside visitors:', err));
-        }
-
-        function recordCheckOut(visitorID) {
-            if (confirm('Record check-out for this visitor?')) {
-                fetch('php/checkout.php', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded'
-                    },
-                    body: `visitor_id=${encodeURIComponent(visitorID)}`
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        alert('Check-out recorded successfully!');
-                        loadInsideVisitors();
-                        updateStats();
-                    } else {
-                        alert('Error: ' + (data.message || 'Unknown error'));
-                    }
-                })
-                .catch(err => alert('Error: ' + err.message));
+        function checkoutVisitor(visitorId) {
+            if (confirm(`Record checkout for ${visitorId}?`)) {
+                let records = VisitorModule.getStorageRecords();
+                const visitor = records.find(r => r.visitor_id === visitorId);
+                if (visitor) {
+                    visitor.status = 'Exited';
+                    visitor.check_out = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    VisitorModule.saveRecords(records);
+                    window.location.reload();
+                }
             }
-        }
-
-        function updateStats() {
-            fetch('php/get_dashboard_stats.php')
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        document.getElementById('inside-visitors').textContent = data.stats.inside_visitors;
-                        document.getElementById('exited-today').textContent = data.stats.exited_visitors;
-                    }
-                })
-                .catch(err => console.error('Error loading stats:', err));
         }
     </script>
 </body>
