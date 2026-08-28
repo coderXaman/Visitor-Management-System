@@ -653,3 +653,191 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: 0 6px 16px rgba(0, 75, 147, 0.4);
 }
 
+/* ==========================================================================
+   PRINT MEDIA STYLES - FULL PAGE FORMATTING FOR REPORTS & GATE PASSES
+   ========================================================================== */
+@media print {
+    /* Page Setup */
+    @page {
+        size: A4 portrait;
+        margin: 8mm 10mm;
+    }
+
+    /* Reset Body & Viewport */
+    html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 10pt !important;
+    }
+
+    /* Hide UI Navigation & Control Elements */
+    .sidebar,
+    .topbar,
+    .top-nav-bar,
+    .btn,
+    button,
+    .menu-toggle-btn,
+    .sidebar-overlay,
+    .toast-container,
+    .login-wrapper,
+    .pass-action-bar,
+    #menuToggle,
+    #sidebarOverlay {
+        display: none !important;
+    }
+
+    /* Expand Main Layout Containers to 100% Page Width (Remove 250px Sidebar Margin) */
+    .dashboard-wrapper,
+    .dashboard-container,
+    .main-wrapper,
+    .main-content {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        display: block !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    .content-body,
+    .content-area-padding,
+    .print-report-container {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .print-report-container h1 {
+        font-size: 20pt !important;
+        color: #00254d !important;
+        margin-bottom: 4px !important;
+    }
+
+    /* Format 4 Report Metric Cards into 4-Column Horizontal Grid Across Page Top */
+    .report-metrics-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 12px !important;
+        margin-bottom: 16px !important;
+        width: 100% !important;
+    }
+
+    .metric-stat-card {
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 8px !important;
+        padding: 10px 12px !important;
+        background-color: #f8fafc !important;
+        box-shadow: none !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        page-break-inside: avoid !important;
+    }
+
+    .metric-count {
+        font-size: 20pt !important;
+        font-weight: 800 !important;
+        color: #00254d !important;
+    }
+
+    .metric-label {
+        font-size: 8.5pt !important;
+        font-weight: 600 !important;
+        color: #475569 !important;
+    }
+
+    .metric-icon-box {
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 8px !important;
+        font-size: 13pt !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    hr {
+        border: none !important;
+        border-top: 2px solid #00254d !important;
+        margin: 14px 0 !important;
+    }
+
+    /* Full Width Data Table (Un-truncated Columns) */
+    .card-box {
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+    }
+
+    .table-responsive {
+        overflow: visible !important;
+        width: 100% !important;
+    }
+
+    .custom-table,
+    .table-premium {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        table-layout: fixed !important;
+        margin-top: 8px !important;
+    }
+
+    .custom-table th,
+    .custom-table td,
+    .table-premium th,
+    .table-premium td {
+        border: 1px solid #cbd5e1 !important;
+        padding: 7px 8px !important;
+        font-size: 8.5pt !important;
+        color: #0f172a !important;
+        text-align: left !important;
+        white-space: normal !important;
+        word-wrap: break-word !important;
+        overflow: visible !important;
+    }
+
+    .custom-table th,
+    .table-premium th {
+        background-color: #f1f5f9 !important;
+        font-weight: 700 !important;
+        color: #00254d !important;
+        text-transform: uppercase !important;
+    }
+
+    /* Proportional Column Width Distribution */
+    .custom-table th:nth-child(1), .custom-table td:nth-child(1) { width: 12%; } /* ID */
+    .custom-table th:nth-child(2), .custom-table td:nth-child(2) { width: 18%; } /* VISITOR NAME */
+    .custom-table th:nth-child(3), .custom-table td:nth-child(3) { width: 13%; } /* MOBILE */
+    .custom-table th:nth-child(4), .custom-table td:nth-child(4) { width: 15%; } /* COMPANY */
+    .custom-table th:nth-child(5), .custom-table td:nth-child(5) { width: 14%; } /* PERSON TO MEET */
+    .custom-table th:nth-child(6), .custom-table td:nth-child(6) { width: 10%; } /* DEPT. */
+    .custom-table th:nth-child(7), .custom-table td:nth-child(7) { width: 9%; }  /* CHECK-IN */
+    .custom-table th:nth-child(8), .custom-table td:nth-child(8) { width: 9%; }  /* CHECK-OUT */
+
+    /* Visitor Gate Pass Print Styles */
+    .modal-overlay.active {
+        position: static !important;
+        background: transparent !important;
+        padding: 0 !important;
+        display: block !important;
+    }
+
+    .pass-card-container {
+        box-shadow: none !important;
+        border: 2px solid #00254d !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        page-break-inside: avoid !important;
+    }
+}
+
