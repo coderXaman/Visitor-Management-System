@@ -164,9 +164,51 @@
         document.addEventListener('DOMContentLoaded', function() {
             const records = VisitorModule.getStorageRecords();
             const tbody = document.getElementById('report-suite-tbody');
+
+            // Dynamic Report Metrics Calculation
+            const todayStr = (typeof getTodayDateString === 'function') 
+                ? getTodayDateString() 
+                : new Date().toISOString().split('T')[0];
+            const currentMonthStr = todayStr.substring(0, 7);
+
+            let todayEntries = 0;
+            let monthEntries = 0;
+            let activeInside = 0;
+            let totalExited = 0;
+
+            records.forEach(r => {
+                const vDate = r.visit_date || (r.check_in ? r.check_in.split(' ')[0] : '');
+                if (vDate === todayStr) {
+                    todayEntries++;
+                }
+                if (vDate && vDate.startsWith(currentMonthStr)) {
+                    monthEntries++;
+                }
+                if (r.status === 'Inside') {
+                    activeInside++;
+                } else if (r.status === 'Exited') {
+                    totalExited++;
+                }
+            });
+
+            const elToday = document.getElementById('report-stat-today');
+            const elMonth = document.getElementById('report-stat-month');
+            const elInside = document.getElementById('report-stat-inside');
+            const elExited = document.getElementById('report-stat-exited');
+
+            if (elToday) elToday.textContent = todayEntries;
+            if (elMonth) elMonth.textContent = monthEntries;
+            if (elInside) elInside.textContent = activeInside;
+            if (elExited) elExited.textContent = totalExited;
+
             if (!tbody) return;
 
             tbody.innerHTML = '';
+            if (records.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="text-center table-empty" style="padding: 24px; color: #94a3b8; text-align: center;">No visitor records found</td></tr>';
+                return;
+            }
+
             records.forEach(r => {
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
@@ -176,8 +218,8 @@
                     <td>${r.company}</td>
                     <td>${r.person_to_meet}</td>
                     <td>${r.department || 'N/A'}</td>
-                    <td>${r.check_in}</td>
-                    <td>${r.check_out}</td>
+                    <td>${r.check_in || 'N/A'}</td>
+                    <td>${r.check_out || 'N/A'}</td>
                 `;
                 tbody.appendChild(tr);
             });

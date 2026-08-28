@@ -1,6 +1,13 @@
-// TSSEZ Visitor Management System - Core Module
+function getTodayDateString() {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
 
 const TSSEZ_STORAGE_KEY = 'tssez_visitor_records_v2';
+const CURRENT_TODAY_DATE = getTodayDateString();
 
 // Initial Mock Seed Data matching Screenshots
 const INITIAL_SEED_VISITORS = [
@@ -16,9 +23,9 @@ const INITIAL_SEED_VISITORS = [
         department: 'Human Resources (HR)',
         id_type: 'Company ID',
         id_number: 'TS-9842',
-        check_in: '2026-07-20 01:24 PM',
-        check_out: '2026-07-20 07:56 AM',
-        visit_date: '2026-07-20',
+        check_in: `${CURRENT_TODAY_DATE} 01:24 PM`,
+        check_out: `${CURRENT_TODAY_DATE} 05:56 PM`,
+        visit_date: CURRENT_TODAY_DATE,
         status: 'Exited'
     },
     {
@@ -33,9 +40,9 @@ const INITIAL_SEED_VISITORS = [
         department: 'Operations & Projects',
         id_type: 'Company ID',
         id_number: '776680',
-        check_in: '2026-07-20 01:27 PM',
-        check_out: '2026-07-20 07:58 AM',
-        visit_date: '2026-07-20',
+        check_in: `${CURRENT_TODAY_DATE} 01:27 PM`,
+        check_out: `${CURRENT_TODAY_DATE} 05:58 PM`,
+        visit_date: CURRENT_TODAY_DATE,
         status: 'Exited'
     },
     {
@@ -50,9 +57,9 @@ const INITIAL_SEED_VISITORS = [
         department: 'Human Resources (HR)',
         id_type: 'Company ID',
         id_number: '456321',
-        check_in: '2026-07-20 02:00 PM',
-        check_out: '2026-07-20 08:08 AM',
-        visit_date: '2026-07-20',
+        check_in: `${CURRENT_TODAY_DATE} 02:00 PM`,
+        check_out: `${CURRENT_TODAY_DATE} 06:08 PM`,
+        visit_date: CURRENT_TODAY_DATE,
         status: 'Exited'
     }
 ];
